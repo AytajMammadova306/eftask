@@ -14,6 +14,7 @@ namespace EFTask
         AppDbContext context = new();
         AppProductService productService = new AppProductService();
         OrderService orderService = new OrderService();
+        UserService userService = new UserService();
         public void ShowApps()
         {
             using (AppDbContext context = new())
@@ -24,15 +25,26 @@ namespace EFTask
                 }
             }
         }
-        public void CreateOrder()
+        public void CreateOrder(int userid,string password)
         {
             Console.Clear();
             ShowApps();
+            Console.WriteLine(userService.GetById(userid).Balance);
             Console.WriteLine("Please enter Id of App Product you want to buy");
             string answer=Console.ReadLine();
             int num;
             bool result=int.TryParse(answer, out num);
-            orderService.Create(orderService.GetById(num));
+            Order order = new Order
+            {
+                IsSuccesfull = false,
+                UserId = userid,
+                AppProductId = num,
+                appProduct = productService.GetById(num),
+                user=userService.GetById(userid),
+            };
+            orderService.Create(order);
+            userService.GetById(userid).Orders.Add(order);
+
         }
         public void MyApps(User user)
         {

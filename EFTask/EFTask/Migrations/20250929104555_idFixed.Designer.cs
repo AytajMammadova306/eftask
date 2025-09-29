@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace EFTask.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20250929043223_Ini")]
-    partial class Ini
+    [Migration("20250929104555_idFixed")]
+    partial class idFixed
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)

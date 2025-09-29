@@ -11,6 +11,7 @@ namespace EFTask.Services
 {
     internal class OrderService
     {
+        public AppProductService productService = new();
         public UserService userService = new();
         public AppProductService appProductService = new();
 
@@ -18,7 +19,7 @@ namespace EFTask.Services
         {
             using (AppDbContext context = new())
             {
-                if (order.user.Balance < order.appProduct.Price)
+                if (order.user.Balance < productService.GetById(order.AppProductId).Price)
                 {
                     Console.ForegroundColor = ConsoleColor.Red;
                     Console.WriteLine("Not Enough Balance");
@@ -26,8 +27,9 @@ namespace EFTask.Services
                     return;
                 }
                 order.IsSuccesfull = true;
-                order.user.Balance -= order.appProduct.Price;
+                order.user.Balance -= productService.GetById(order.AppProductId).Price;
                 context.Orders.Add(order);
+                context.SaveChanges();
             }
         }
         public List<Order> GetAll()

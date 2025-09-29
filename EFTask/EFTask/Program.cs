@@ -1,6 +1,7 @@
 ﻿using EFTask.DAL;
 using EFTask.Models;
 using EFTask.Services;
+using Microsoft.IdentityModel.Tokens;
 using System.Diagnostics;
 
 namespace EFTask
@@ -9,6 +10,42 @@ namespace EFTask
     {
         static void Main(string[] args)
         {
+            CompanyService comp = new CompanyService();
+            //comp.Create(new Company
+            //{
+            //    OwnerId = 1,
+            //    Name="Test",
+            //});
+            //comp.Create(new Company
+            //{
+            //    OwnerId = 2,
+            //    Name="Test2",
+            //});
+            //AppProductService productService = new AppProductService();
+            //productService.Create(new AppProduct
+            //{
+            //    CompanyId=1,
+            //    Description="sour and sweer",
+            //    Price=900,
+            //    Name="Pear"
+            //});
+            //productService.Create(new AppProduct
+            //{
+            //    CompanyId=1,
+            //    Description="very sweet",
+            //    Price=10,
+            //    Name="apple"
+            //});
+            //productService.Create(new AppProduct
+            //{
+            //    CompanyId=2,
+            //    Description="sour",
+            //    Price=8,
+            //    Name="apple2"
+            //});
+
+
+
             UserMenu userMenu = new UserMenu();
             UserService userService = new UserService();
             int answer;
@@ -38,9 +75,8 @@ namespace EFTask
                             if (user == "0")
                             {
                                 Console.WriteLine("Sorry, your username can not be \"0\"");
-                                continue;
                             }
-                        } while (string.IsNullOrEmpty(user));
+                        } while (string.IsNullOrEmpty(user.Trim())||user=="0"|| string.IsNullOrEmpty(user));
                         string password;
                         do
                         {
@@ -63,6 +99,7 @@ namespace EFTask
                         string answr;
                         do
                         {
+                            Console.Clear();
                             Console.WriteLine("Enter username to LogIn or 0 to Exit");
                             answr= Console.ReadLine();
                             if (answr == "0")
@@ -70,11 +107,12 @@ namespace EFTask
                                 Console.Clear();
                                 break;
                             }
-                        } while (true);
+                        } while (answr.IsNullOrEmpty());
                         if (answr == "0") break;
                         string psswrd;
                         do
                         {
+                            Console.Clear();
                             Console.WriteLine("Enter Password to LogIn or 0 to Exit");
                             psswrd = Console.ReadLine();
                             if (psswrd == "0")
@@ -82,7 +120,7 @@ namespace EFTask
                                 Console.Clear();
                                 break;
                             }
-                        } while (true);
+                        } while (string.IsNullOrEmpty(answr));
                         if (psswrd == "0") break;
                         using (AppDbContext appdb = new())
                         {
@@ -106,19 +144,21 @@ namespace EFTask
                                         {
                                             case 1:
                                                 userMenu.ShowApps();
+                                                Console.ReadKey();
                                                 break;
                                             case 2:
-                                                userMenu.CreateOrder();
+                                                userMenu.CreateOrder(user1.Id,psswrd);
                                                 Console.ForegroundColor = ConsoleColor.Green;
                                                 Console.WriteLine("Order Created");
                                                 Console.ResetColor();
                                                 break;
                                             case 3:
                                                 userMenu.MyApps(user1);
+                                                Console.ReadKey();
                                                 break;
                                         }
 
-                                    } while (result1==true &&num==0);
+                                    } while (!(result1==true &&num==0));
 
 
 

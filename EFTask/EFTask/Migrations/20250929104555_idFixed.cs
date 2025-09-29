@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace EFTask.Migrations
 {
     /// <inheritdoc />
-    public partial class Ini : Migration
+    public partial class idFixed : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)

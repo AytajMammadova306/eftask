@@ -13,7 +13,7 @@ namespace EFTask.DAL
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
             base.OnConfiguring(optionsBuilder);
-            optionsBuilder.UseSqlServer("server=localhost;database=Store;trusted_connection=true;TrustServerCertificate=true");
+            optionsBuilder.UseSqlServer("server=localhost;database=AppStore;trusted_connection=true;TrustServerCertificate=true");
         }
 
         public DbSet<Company> Companies { get; set; }
