@@ -84,7 +84,7 @@ namespace EFTask
                             Console.Write("Password:");
                             password = Console.ReadLine();
                             Console.Clear();
-                        } while (string.IsNullOrEmpty(password));
+                        } while (string.IsNullOrEmpty(password.Trim())|| string.IsNullOrEmpty(password));
                         userService.Create(new Models.User
                         {
                             UserName = user,
@@ -107,23 +107,20 @@ namespace EFTask
                                 Console.Clear();
                                 break;
                             }
-                        } while (answr.IsNullOrEmpty());
+                            Console.Clear();
+                        } while (answr.IsNullOrEmpty() || string.IsNullOrEmpty(answr.Trim()));
                         if (answr == "0") break;
                         string psswrd;
                         do
                         {
-                            Console.Clear();
                             Console.WriteLine("Enter Password to LogIn or 0 to Exit");
                             psswrd = Console.ReadLine();
-                            if (psswrd == "0")
-                            {
-                                Console.Clear();
-                                break;
-                            }
-                        } while (string.IsNullOrEmpty(answr));
+                            Console.Clear();
+                        } while (string.IsNullOrEmpty(psswrd)|| string.IsNullOrEmpty(psswrd.Trim()));
                         if (psswrd == "0") break;
                         using (AppDbContext appdb = new())
                         {
+                            int count=0;
                             foreach (User user1 in appdb.Users.ToList())
                             {
                                 if (user1.UserName == answr && user1.Password==psswrd)
@@ -165,12 +162,15 @@ namespace EFTask
 
 
 
-                                    break;
+                                    count++;
                                 }
                             }
-                            Console.ForegroundColor = ConsoleColor.Red;
-                            Console.WriteLine("Not Found");
-                            Console.ResetColor();
+                            if (count == 0)
+                            {
+                                Console.ForegroundColor = ConsoleColor.Red;
+                                Console.WriteLine("Not Found");
+                                Console.ResetColor();
+                            }
                         }
                         continue;
                     case 0:

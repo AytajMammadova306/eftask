@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("EFTask")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f56db8e64c0d74ab980448b2ac0e20ea8ed4f966")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+9dfd43047c65de7928783a3d274f7a4a7920ede7")]
 [assembly: System.Reflection.AssemblyProductAttribute("EFTask")]
 [assembly: System.Reflection.AssemblyTitleAttribute("EFTask")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
