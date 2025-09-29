@@ -19,7 +19,7 @@ namespace EFTask.Services
         {
             using (AppDbContext context = new())
             {
-                if (order.user.Balance < productService.GetById(order.AppProductId).Price)
+                if (userService.GetById(order.UserId).Balance < productService.GetById(order.AppProductId).Price)
                 {
                     Console.ForegroundColor = ConsoleColor.Red;
                     Console.WriteLine("Not Enough Balance");
@@ -27,7 +27,7 @@ namespace EFTask.Services
                     return;
                 }
                 order.IsSuccesfull = true;
-                order.user.Balance -= productService.GetById(order.AppProductId).Price;
+                userService.GetById(order.UserId).Balance -= productService.GetById(order.AppProductId).Price;
                 context.Orders.Add(order);
                 context.SaveChanges();
             }

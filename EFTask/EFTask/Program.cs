@@ -132,7 +132,6 @@ namespace EFTask
                                     int num;
                                     do
                                     {
-                                        Console.Clear();
                                         Console.WriteLine("1.Show All Products\n2.Order\n3.My Apps\n\n");
                                         Console.ForegroundColor = ConsoleColor.Red;
                                         Console.WriteLine("0.Exit");
@@ -145,16 +144,19 @@ namespace EFTask
                                             case 1:
                                                 userMenu.ShowApps();
                                                 Console.ReadKey();
+                                                Console.Clear();
                                                 break;
                                             case 2:
                                                 userMenu.CreateOrder(user1.Id,psswrd);
                                                 Console.ForegroundColor = ConsoleColor.Green;
+                                                Console.Clear();
                                                 Console.WriteLine("Order Created");
                                                 Console.ResetColor();
                                                 break;
                                             case 3:
                                                 userMenu.MyApps(user1);
                                                 Console.ReadKey();
+                                                Console.Clear();
                                                 break;
                                         }
 

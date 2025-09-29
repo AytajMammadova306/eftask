@@ -39,8 +39,6 @@ namespace EFTask
                 IsSuccesfull = false,
                 UserId = userid,
                 AppProductId = num,
-                appProduct = productService.GetById(num),
-                user=userService.GetById(userid),
             };
             orderService.Create(order);
             userService.GetById(userid).Orders.Add(order);
